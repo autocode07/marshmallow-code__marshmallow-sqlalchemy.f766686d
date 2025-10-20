@@ -200,22 +200,24 @@ class ModelSchema(with_metaclass(ModelSchemaMeta, ma.Schema)):
             setattr(instance, attr, value)
         return instance
 
-    def load(self, data, session=None, instance=None, transient=False, *args, **kwargs):
+    def load(self, data, session=None, instance=None, transient=False, *args,
+        **kwargs):
         """Deserialize data to internal representation.
 
         :param session: Optional SQLAlchemy session.
         :param instance: Optional existing instance to modify.
         :param transient: Optional switch to allow transient instantiation.
         """
-        self._session = session or self._session
-        self._transient = transient or self._transient
-        if not (self.transient or self.session):
-            raise ValueError("Deserialization requires a session")
-        self.instance = instance or self.instance
-        try:
-            return super(ModelSchema, self).load(data, *args, **kwargs)
-        finally:
-            self.instance = None
+        # Store the parameters on the instance for use by other methods
+        if session is not None:
+            self._session = session
+        if instance is not None:
+            self.instance = instance
+        if transient is not False:  # Check against False to allow None to pass through
+            self._transient = transient
+    
+        # Call the parent load method which will validate and deserialize
+        return super(ModelSchema, self).load(data, *args, **kwargs)
 
     def validate(self, data, session=None, *args, **kwargs):
         self._session = session or self._session
