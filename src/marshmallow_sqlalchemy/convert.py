@@ -102,28 +102,9 @@ class ModelConverter(object):
                 result[prop.key] = field
         return result
 
-    def fields_for_table(
-        self,
-        table,
-        include_fk=False,
-        fields=None,
-        exclude=None,
-        base_fields=None,
-        dict_cls=dict,
-    ):
-        result = dict_cls()
-        base_fields = base_fields or {}
-        for column in table.columns:
-            if self._should_exclude_field(column, fields=fields, exclude=exclude):
-                # Allow marshmallow to validate and exclude the field key.
-                result[column.key] = None
-                continue
-            if not include_fk and column.foreign_keys:
-                continue
-            field = base_fields.get(column.key) or self.column2field(column)
-            if field:
-                result[column.key] = field
-        return result
+    def fields_for_table(self, table, include_fk=False, fields=None, exclude=None, base_fields=None, dict_cls=dict):
+        """TODO: Implement this function"""
+        pass
 
     def property2field(self, prop, instance=True, field_class=None, **kwargs):
         field_class = field_class or self._get_field_class_for_property(prop)
