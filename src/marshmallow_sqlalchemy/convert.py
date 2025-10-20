@@ -72,35 +72,9 @@ class ModelConverter(object):
         else:
             return ma.Schema.TYPE_MAPPING
 
-    def fields_for_model(
-        self,
-        model,
-        include_fk=False,
-        fields=None,
-        exclude=None,
-        base_fields=None,
-        dict_cls=dict,
-    ):
-        result = dict_cls()
-        base_fields = base_fields or {}
-        for prop in model.__mapper__.iterate_properties:
-            if self._should_exclude_field(prop, fields=fields, exclude=exclude):
-                # Allow marshmallow to validate and exclude the field key.
-                result[prop.key] = None
-                continue
-            if hasattr(prop, "columns"):
-                if not include_fk:
-                    # Only skip a column if there is no overriden column
-                    # which does not have a Foreign Key.
-                    for column in prop.columns:
-                        if not column.foreign_keys:
-                            break
-                    else:
-                        continue
-            field = base_fields.get(prop.key) or self.property2field(prop)
-            if field:
-                result[prop.key] = field
-        return result
+    def fields_for_model(self, model, include_fk=False, fields=None, exclude=None, base_fields=None, dict_cls=dict):
+        """TODO: Implement this function"""
+        pass
 
     def fields_for_table(
         self,
