@@ -175,11 +175,28 @@ class ModelSchema(with_metaclass(ModelSchemaMeta, ma.Schema)):
         """
         if self.transient:
             return None
-        props = get_primary_keys(self.opts.model)
-        filters = {prop.key: data.get(prop.key) for prop in props}
-        if None not in filters.values():
-            return self.session.query(self.opts.model).filter_by(**filters).first()
-        return None
+    
+        if not self.session:
+            return None
+    
+        # Get primary key field names for the model
+        primary_keys = get_primary_keys(self.opts.model)
+    
+        if not primary_keys:
+            return None
+    
+        # Extract primary key values from data
+        pk_values = {}
+        for pk in primary_keys:
+            if pk in data:
+                pk_values[pk] = data[pk]
+    
+        # If we don't have all primary key values, we can't look up the instance
+        if len(pk_values) != len(primary_keys):
+            return None
+    
+        # Query for the instance using primary key values
+        return self.session.query(self.opts.model).filter_by(**pk_values).first()
 
     @ma.post_load
     def make_instance(self, data, **kwargs):
