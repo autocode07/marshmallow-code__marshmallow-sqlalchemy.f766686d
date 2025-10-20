@@ -183,21 +183,21 @@ class ModelSchema(with_metaclass(ModelSchemaMeta, ma.Schema)):
 
     @ma.post_load
     def make_instance(self, data, **kwargs):
+        kwargs, association_attrs = self._split_model_kwargs_association(data)
+        instance = self.opts.model(**kwargs)
+        for attr, value in iteritems(association_attrs):
+            setattr(instance, attr, value)
         """Deserialize data to an instance of the model. Update an existing row
         if specified in `self.instance` or loaded by primary key(s) in the data;
         else create a new row.
 
         :param data: Data to deserialize.
         """
-        instance = self.instance or self.get_instance(data)
         if instance is not None:
             for key, value in iteritems(data):
                 setattr(instance, key, value)
             return instance
-        kwargs, association_attrs = self._split_model_kwargs_association(data)
-        instance = self.opts.model(**kwargs)
-        for attr, value in iteritems(association_attrs):
-            setattr(instance, attr, value)
+        instance = self.instance or self.get_instance(data)
         return instance
 
     def load(self, data, session=None, instance=None, transient=False, *args, **kwargs):
