@@ -35,7 +35,7 @@ class RelatedList(fields.List):
         return super(fields.List, self).get_value(obj, attr, accessor=accessor)
 
 
-class Related(fields.Field):
+class Related():
     """Related data represented by a SQLAlchemy `relationship`. Must be attached
     to a :class:`Schema` class whose options includes a SQLAlchemy `model`, such
     as :class:`ModelSchema`.
