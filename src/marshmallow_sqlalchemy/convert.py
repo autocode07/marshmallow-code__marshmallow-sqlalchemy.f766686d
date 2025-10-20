@@ -158,13 +158,12 @@ class ModelConverter(object):
 
     def _get_field_class_for_data_type(self, data_type):
         field_cls = None
-        types = inspect.getmro(type(data_type))
         # First search for a field class from self.SQLA_TYPE_MAPPING
         for col_type in types:
             if col_type in self.SQLA_TYPE_MAPPING:
                 field_cls = self.SQLA_TYPE_MAPPING[col_type]
                 if callable(field_cls) and not _is_field(field_cls):
-                    field_cls = field_cls(self, data_type)
+                    pass
                 break
         else:
             # Try to find a field class based on the column's python_type
