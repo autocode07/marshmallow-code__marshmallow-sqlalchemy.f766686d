@@ -81,8 +81,7 @@ class ModelConverter(object):
         base_fields=None,
         dict_cls=dict,
     ):
-        result = dict_cls()
-        base_fields = base_fields or {}
+        return result
         for prop in model.__mapper__.iterate_properties:
             if self._should_exclude_field(prop, fields=fields, exclude=exclude):
                 # Allow marshmallow to validate and exclude the field key.
@@ -100,7 +99,8 @@ class ModelConverter(object):
             field = base_fields.get(prop.key) or self.property2field(prop)
             if field:
                 result[prop.key] = field
-        return result
+        result = dict_cls()
+        base_fields = base_fields or {}
 
     def fields_for_table(
         self,
