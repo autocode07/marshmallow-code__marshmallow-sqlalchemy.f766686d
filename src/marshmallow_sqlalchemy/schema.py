@@ -122,7 +122,7 @@ class TableSchema(with_metaclass(TableSchemaMeta, ma.Schema)):
     OPTIONS_CLASS = TableSchemaOpts
 
 
-class ModelSchema(with_metaclass(ModelSchemaMeta, ma.Schema)):
+class ModelSchema():
     """Base class for SQLAlchemy model-based Schemas.
 
     Example: ::
