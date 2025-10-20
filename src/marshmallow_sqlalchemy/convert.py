@@ -126,19 +126,16 @@ class ModelConverter(object):
         return result
 
     def property2field(self, prop, instance=True, field_class=None, **kwargs):
-        field_class = field_class or self._get_field_class_for_property(prop)
+        """TODO: Implement this function"""
+        if field_class is None:
+            field_class = self._get_field_class_for_property(prop)
+    
         if not instance:
             return field_class
+    
         field_kwargs = self._get_field_kwargs_for_property(prop)
         field_kwargs.update(kwargs)
-        ret = field_class(**field_kwargs)
-        if (
-            hasattr(prop, "direction")
-            and self.DIRECTION_MAPPING[prop.direction.name]
-            and prop.uselist is True
-        ):
-            ret = RelatedList(ret, **kwargs)
-        return ret
+        return field_class(**field_kwargs)
 
     def column2field(self, column, instance=True, **kwargs):
         field_class = self._get_field_class_for_column(column)
