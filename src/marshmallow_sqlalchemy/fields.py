@@ -61,8 +61,6 @@ class Related(fields.Field):
     @property
     def related_model(self):
         model_attr = getattr(self.model, self.attribute or self.name)
-        if hasattr(model_attr, "remote_attr"):  # handle association proxies
-            model_attr = model_attr.remote_attr
         return model_attr.property.mapper.class_
 
     @property
