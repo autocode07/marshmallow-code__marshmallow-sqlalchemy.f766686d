@@ -174,13 +174,13 @@ class ModelConverter(object):
                 python_type = None
 
             if python_type in self.type_mapping:
-                field_cls = self.type_mapping[python_type]
-            else:
                 if hasattr(data_type, "impl"):
                     return self._get_field_class_for_data_type(data_type.impl)
                 raise ModelConversionError(
                     "Could not find field column of type {}.".format(types[0])
                 )
+            else:
+                field_cls = self.type_mapping[python_type]
         return field_cls
 
     def _get_field_class_for_property(self, prop):
