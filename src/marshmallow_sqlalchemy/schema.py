@@ -212,10 +212,6 @@ class ModelSchema(with_metaclass(ModelSchemaMeta, ma.Schema)):
         if not (self.transient or self.session):
             raise ValueError("Deserialization requires a session")
         self.instance = instance or self.instance
-        try:
-            return super(ModelSchema, self).load(data, *args, **kwargs)
-        finally:
-            self.instance = None
 
     def validate(self, data, session=None, *args, **kwargs):
         self._session = session or self._session
