@@ -28,11 +28,10 @@ def ensure_list(value):
 
 class RelatedList(fields.List):
     def get_value(self, obj, attr, accessor=None):
-        # Do not call `fields.List`'s get_value as it calls the container's
-        # `get_value` if the container has `attribute`.
-        # Instead call the `get_value` from the parent of `fields.List`
-        # so the special handling is avoided.
-        return super(fields.List, self).get_value(obj, attr, accessor=accessor)
+        """TODO: Implement this function"""
+        if accessor:
+            return accessor(obj, attr, None)
+        return getattr(obj, attr, None)
 
 
 class Related(fields.Field):
